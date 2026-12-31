@@ -1,0 +1,232 @@
+/* Gestaltung nach Fabis Entwurf (Zweig Test-Design-Fabi, Stand 24.12.2026), übertragen am 31.12.2026.
+   Liegt als letzte Datei über der App: Farben, Schriften, Menü links, Karten, Kopfbereiche. Die Funktionen kommen unverändert aus der Büro-App.
+   Abweichung von Fabi: Gelb und Grün sind als Textfarbe dunkler, damit man sie gut lesen kann. */
+:root[data-farbe]{
+  --bg:#f7f1e7;--surface:#fffdf9;--surface-2:#f3eadc;--surface-3:#eadfcd;--fg:#2b1c12;--muted:#6f5d50;--line:#e4d8c6;--line-2:#cdbba3;--klick:#2b1c12;--feld:#8f7a68;
+  --brand:#bf3a1f;--brand-2:#9e2b14;--brand-bg:#f6ded7;--gold:#c98a1e;--auf-brand:#fff;
+  --accent:#a83018;--accent-fill:#bf3a1f;--on-accent:#fff;--btn-bg:#bf3a1f;--btn-fg:#fff;--sel:#bf3a1f;--on-sel:#fff;--tab-bg:transparent;--tab-fg:#9e2b14;--hi:#e0a02c;
+  --ok:#2f6845;--ok-bg:#e2f0e5;--warn-bg:#f8eacb;--ora:#7d4c00;--ora-bg:#f8eacb;--crit:#a02a1f;--crit-bg:#f8dfda;
+  --schatten:0 1px 2px rgba(43,28,18,.06);--schatten-2:0 30px 70px -30px rgba(43,28,18,.55),0 8px 20px rgba(43,28,18,.08);
+  --r:16px;--font:"Barlow","Segoe UI",system-ui,sans-serif;--titel:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+:root[data-theme="dark"][data-farbe]{
+  --bg:#17100b;--surface:#241a13;--surface-2:#2e2118;--surface-3:#3a2a1e;--fg:#f5eadb;--muted:#c0ab96;--line:#3b2a1f;--line-2:#57402d;--klick:#f5eadb;--feld:#a08a75;
+  --brand:#f07a5a;--brand-2:#ff9a7d;--brand-bg:#3a1d14;--gold:#eeb75c;--auf-brand:#1b0d07;
+  --accent:#ff9a7d;--accent-fill:#f07a5a;--on-accent:#1b0d07;--btn-bg:#f07a5a;--btn-fg:#1b0d07;--sel:#f07a5a;--on-sel:#1b0d07;--tab-fg:#ff9a7d;--hi:#eeb75c;
+  --ok:#8ccb9d;--ok-bg:#17301f;--warn-bg:#3a2d12;--ora:#eeb75c;--ora-bg:#3a2d12;--crit:#ff8f80;--crit-bg:#3d1712}
+body{font-size:1rem;line-height:1.5}
+h1,h2,h3,.brand,.big,.fb-zahl,.st-gr h3{font-family:var(--titel)}
+h1{font-size:clamp(1.6rem,3vw,2.125rem);letter-spacing:-.03em}
+h2{font-size:1.25rem;letter-spacing:-.02em}
+h3{font-size:1.0625rem;font-weight:700}
+.wrap{max-width:1180px;padding-block:24px 64px}
+header.top{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
+header.top .in{max-width:1180px}
+.demo{background:var(--surface-2);color:var(--muted);border-bottom:1px solid var(--line);font-weight:400;padding:4px 12px}
+
+/* Knöpfe */
+button,.btn{border-radius:10px;border-color:var(--line-2);font-weight:600;padding:8px 14px;transition:background .14s,border-color .14s}
+button.small,.btn.small{border-radius:8px;padding:5px 10px}
+@media (hover:hover){button:hover{border-color:var(--fg);background:var(--surface-2)}.primary:hover{background:var(--brand-2);border-color:var(--brand-2)}}
+.primary{box-shadow:0 8px 18px -12px var(--brand)}
+.go,.link,.evlink{font-weight:600;border-radius:4px;padding:0}
+.link{font-weight:600;text-underline-offset:3px;color:var(--accent)}
+@media (hover:hover){.go:hover,.link:hover,.evlink:hover{background:none;color:var(--accent)}}
+input,select,textarea{border-radius:10px}
+
+/* Karten */
+.panel,.cock-card,.inv-item,.tile{border-radius:18px;box-shadow:var(--schatten)}
+.panel{padding:clamp(15px,1.8vw,22px)}
+.panel .panel{border-radius:12px;box-shadow:none;padding:14px}
+.cols{gap:16px}
+.box{border-radius:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 28%,var(--line))}
+.box.crit{border-color:color-mix(in srgb,var(--crit) 28%,var(--line))}.box.ok{border-color:color-mix(in srgb,var(--ok) 28%,var(--line))}
+.panel>h2:first-child{margin-top:0}
+.pop{border-radius:16px;box-shadow:var(--schatten-2)}
+dialog{border-radius:20px;box-shadow:var(--schatten-2)}
+
+/* Marken */
+.chip{border-color:transparent;font-weight:600;font-size:.8125rem}
+.chip.warn{color:var(--ora)}
+.chip.pub{border-color:var(--line-2)}
+.chip.fb-b{background:color-mix(in srgb,var(--b) 14%,var(--surface));color:color-mix(in srgb,var(--b) 78%,var(--fg))}
+:root[data-theme="dark"] .chip.fb-b{background:color-mix(in srgb,var(--b) 32%,var(--surface));color:color-mix(in srgb,var(--b) 35%,#fff)}
+label.chip{background:var(--surface);border-color:var(--line);padding:6px 12px}
+
+/* Reiter und Veranstaltungsleiste: Strich statt Kasten */
+.tabs{gap:2px}
+.tabs button,.tabs button[aria-selected="true"]{border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;font-weight:600;background:none}
+.tabs button{color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--tab-fg);border-bottom-color:var(--brand)}
+@media (min-width:961px){
+ .ls{display:flex;gap:4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;overflow:visible}
+ .ls button,.ls button[aria-current="page"]{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 16px;min-height:54px}
+ .ls button strong{color:var(--muted)}
+ .ls button[aria-current="page"]{border-bottom-color:var(--brand)}
+ .ls button[aria-current="page"] strong{color:var(--tab-fg)}
+ .ls button[aria-current="page"] span{color:var(--muted)}
+ .ls button[aria-current="page"] .w{color:var(--ora)}
+}
+
+/* Tabellen */
+th{background:var(--surface-2);font-size:.75rem;letter-spacing:.05em;font-weight:700}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+@media (hover:hover){tbody tr:hover{background:color-mix(in srgb,var(--surface-2) 45%,transparent)}}
+
+/* Kalender */
+.mon{gap:6px}
+.mon .kopf{text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.mon .tag{border-radius:10px;min-height:98px;padding:6px}
+.mon .tag:nth-child(7n),.mon .tag:nth-child(7n-1){background:color-mix(in srgb,var(--brand-bg) 32%,var(--surface))}
+.mon .tag.heute .nr{color:var(--accent)}
+.mev{background:color-mix(in srgb,var(--c) 11%,var(--surface));border-radius:0 5px 5px 0;padding:1px 4px}
+.ev{background:color-mix(in srgb,var(--c) 7%,var(--surface));border-radius:0 12px 12px 0;padding:10px 14px}
+
+/* Kachel „Bereiche“ */
+.tile{padding:16px;min-height:124px}
+.tile .k{width:40px;height:40px;border-radius:12px}
+.tile .k.fb-sy{background:color-mix(in srgb,var(--b) 15%,var(--surface));color:var(--b)}
+.tile .k.fb-sy svg{width:21px;height:21px}
+:root[data-theme="dark"] .tile .k.fb-sy{color:color-mix(in srgb,var(--b) 55%,#fff)}
+
+/* Menü links */
+.fb-leiste{display:none}
+@media (min-width:961px){
+ body.fb-an{padding-left:256px}
+ .fb-an .fb-leiste{display:flex;flex-flow:column nowrap;gap:0;position:fixed;inset:0 auto 0 0;width:256px;z-index:20;padding:16px 12px 12px;background:var(--surface);border-right:1px solid var(--line)}
+ .fb-an header.top .nav-oben,.fb-an header.top .brand{display:none}
+ .fb-an header.top .in{justify-content:flex-end}
+}
+.fb-marke{flex:none;display:flex;align-items:center;gap:11px;padding:0 6px 10px;font:800 1.0625rem/1.2 var(--titel)}
+.fb-marke i,.fb-logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,var(--brand),var(--brand-2));color:var(--auf-brand);font:800 .9375rem var(--titel);flex:none}
+.fb-marke small{display:block;font:400 .8125rem var(--font);color:var(--muted)}
+.fb-mitte{flex:1;min-height:0;overflow:hidden auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
+.fb-gr{flex:none;margin:12px 10px 4px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fb-leiste button{display:flex;flex:none;align-items:center;gap:11px;width:100%;min-height:38px;padding:4px 10px;border:1px solid transparent;background:transparent;text-align:left;font-size:.9688rem;font-weight:600;border-radius:10px}
+.fb-leiste button>span:not(.fb-z){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-leiste button b{font-weight:400;color:var(--muted)}
+.fb-leiste svg{width:19px;height:19px;flex:none;color:var(--muted)}
+.fb-leiste button[aria-current="page"]{background:var(--brand-bg);border-color:color-mix(in srgb,var(--brand) 25%,transparent);color:var(--tab-fg)}
+.fb-leiste button[aria-current="page"] svg{color:var(--tab-fg)}
+.fb-unter{flex:none;padding-left:30px}
+.fb-z{min-width:24px;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:.75rem;font-weight:700;text-align:center}
+.fb-z.crit{background:var(--crit-bg);color:var(--crit)}
+.fb-fuss{flex:none;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+.fb-fuss .anker{display:block;position:relative}
+.fb-ava{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--b,var(--brand));color:#fff;font:700 .875rem var(--titel);flex:none;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2)}
+.fb-fuss .ich{line-height:1.2}.fb-fuss .ich strong{display:block}.fb-fuss .ich small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.fb-fuss .pop{top:auto;bottom:calc(100% + 6px);left:0;right:0;width:auto}
+.fb-fuss .pop button{justify-content:center;border-color:var(--line)}
+@media (max-height:800px){.fb-leiste button{min-height:32px;padding-block:2px}.fb-gr{margin-top:7px}}
+
+/* Kopfleiste */
+@media (min-width:961px){
+ .fb-an header.top .in{min-height:64px}
+ .fb-an header.top .such[data-act="suche"]{background:var(--surface);border-color:var(--line);border-radius:999px;color:var(--muted);padding:8px 10px 8px 14px;min-width:210px}
+ .fb-an header.top .such kbd{margin-left:auto}
+ .fb-glocke svg{width:20px;height:20px;display:block}
+}
+kbd{font:600 .75rem var(--font);padding:2px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line-2);border-bottom-width:2px;color:var(--muted)}
+.tabbar svg{display:block;width:21px;height:21px;margin:0 auto 1px}
+.tabbar button,.tabbar button[aria-current="page"]{background:none;box-shadow:none;font-weight:600}
+.tabbar button{color:var(--muted)}
+.tabbar button[aria-current="page"]{color:var(--tab-fg)}
+.tabbar button[aria-expanded="true"]{background:var(--surface-2)}
+
+/* Startseite: Begrüßung und Zahlen */
+.fb-held{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;border:1px solid color-mix(in srgb,var(--brand) 18%,var(--line));border-radius:26px;padding:clamp(16px,2.6vw,28px);margin-bottom:16px;
+ background:radial-gradient(600px 300px at 100% 0%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 65%),linear-gradient(135deg,var(--brand-bg),var(--surface) 70%)}
+.fb-held .st-kopf{display:block}.fb-held .st-kopf h1{margin:2px 0 0}.fb-held .st-kopf .sub{margin:0}
+.fb-held .row{gap:8px}
+.fb-held button,.fb-knopf{display:inline-flex;align-items:center;gap:7px}.fb-held button svg{width:17px;height:17px}
+.fb-zahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.fb-k{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:13px 16px;min-width:0}
+.fb-k.warn{border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}.fb-k.crit{border-color:color-mix(in srgb,var(--crit) 50%,var(--line))}
+.fb-k span,.fb-k small{display:block;color:var(--muted);font-size:.8125rem}.fb-k span{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.75rem}
+.fb-zahl{display:block;font-size:1.65rem;font-weight:800;line-height:1.2}
+@media (max-width:960px){.fb-zahlen{display:none}.fb-held .row{display:none}.fb-held{border-radius:18px;margin-bottom:8px;padding:12px 16px}}
+
+/* Kopf einer Veranstaltung */
+.fb-ev{display:flex;gap:18px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,22px);margin:10px 0 4px;box-shadow:var(--schatten);background:radial-gradient(520px 260px at 100% 0%,color-mix(in srgb,var(--b,var(--brand)) 17%,transparent),transparent 70%),var(--surface)}
+.fb-ev>div{min-width:0}.fb-ev h1{margin:0}.fb-ev p{margin:4px 0 0}.fb-ev .chips{margin:6px 0 0}
+.fb-tag{flex:none;width:70px;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;text-align:center;background:var(--surface);font-size:.8125rem;color:var(--muted);padding-bottom:5px;line-height:1.2}
+.fb-tag b{display:block;background:var(--b,var(--brand));color:#fff;font-size:.75rem;padding:3px 0;text-transform:uppercase;letter-spacing:.06em}
+.fb-tag strong{display:block;font:800 1.65rem/1.15 var(--titel);color:var(--fg);margin-top:2px}
+@media (max-width:600px){.fb-ev{gap:12px;align-items:flex-start;border-radius:18px}.fb-tag{width:54px}.fb-tag strong{font-size:1.3rem}.fb-ev h1{font-size:1.3rem}}
+
+/* Anmeldung */
+.fb-anm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100vh - 30px)}
+.fb-anm .wrap{max-width:560px;width:100%}
+.fb-anm .login{max-width:none;margin:20px 0;background:none;border:0;box-shadow:none;padding:0}
+.fb-anm .people{grid-template-columns:1fr}
+.fb-anm .people button{display:flex;gap:14px;align-items:center;border-radius:14px;border-color:var(--line);font-weight:400}
+.fb-anm .people br{display:none}.fb-anm .people .muted{display:block}
+.fb-tafel{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(24px,5vw,64px);background:linear-gradient(160deg,#a93218,#8f2611);color:#fff}
+.fb-tafel::after{content:"";position:absolute;right:-24%;top:4%;width:min(560px,80%);aspect-ratio:1;border-radius:50%;border:70px solid rgba(255,255,255,.06)}
+.fb-tafel>*{position:relative;z-index:1}
+.fb-tafel .fb-marke{padding:0}.fb-tafel .fb-marke i{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff}.fb-tafel .fb-marke small{color:#fbe4dc}
+.fb-tafel strong{display:block;font:800 clamp(1.9rem,4.2vw,3.1rem)/1.15 var(--titel);letter-spacing:-.03em}
+.fb-tafel p{max-width:44ch;margin:10px 0 0;color:#fdebe4;font-size:1.0625rem}
+@media (max-width:960px){.fb-anm{display:block}.fb-tafel{padding:18px 16px;gap:14px}.fb-tafel p{display:none}.fb-tafel strong{font-size:1.5rem}}
+
+/* Schnellsuche (Strg + K) */
+.fb-such{width:min(680px,calc(100vw - 32px));max-height:min(620px,80vh);margin:9vh auto auto;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--fg);overflow:hidden}
+.fb-such[open]{display:flex;flex-direction:column}
+.fb-such::backdrop{background:rgba(43,28,18,.5);backdrop-filter:blur(3px)}
+.fb-such label{display:flex;flex-direction:row;align-items:center;gap:10px;padding:14px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.fb-such label svg{width:20px;height:20px;flex:none}
+.fb-such input,.fb-such input:focus-visible{outline:0;box-shadow:none}
+.fb-such label:focus-within{box-shadow:inset 0 -3px 0 var(--hi)}
+.fb-such input{flex:1;border:0;background:none;font-size:1.0625rem;font-weight:600;padding:4px;min-width:0}
+.fb-such ul{list-style:none;margin:0;padding:8px;overflow:auto}
+.fb-such li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+.fb-such li svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.fb-such li small{margin-left:auto;color:var(--muted);font-weight:400}
+.fb-such li[aria-selected="true"]{background:var(--brand-bg)}
+.fb-such p{margin:0;padding:8px 18px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.8125rem}
+@media (max-width:600px){.fb-such p{display:none}}
+
+/* Zweite Runde: Hinweiszeilen, „Auf einen Blick“, Inventarkarten, Ort in der Kopfleiste */
+input[type=checkbox],input[type=radio]{accent-color:var(--brand)}
+section.panel+section.panel,section.panel+.panel{margin-top:16px}
+.cols>section.panel+section.panel{margin-top:0}
+.fb-streifen{display:grid;gap:8px;margin-bottom:16px}
+.fb-streif{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-weight:400;padding:9px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--surface)}
+.fb-streif.crit{border-left-color:var(--crit)}.fb-streif.info{border-left-color:#3b6b98}
+.fb-streif svg{width:18px;height:18px;flex:none}.fb-streif span{flex:1;min-width:0}.fb-streif em{font-style:normal;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+button.fb-k{text-align:left;font-weight:400;box-shadow:none}
+.fb-ort{display:none}
+@media (min-width:961px){.fb-ort{display:block;margin-right:auto;font-size:.9375rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46%}.fb-ort .crumb{font-size:.9375rem;flex-wrap:nowrap}.fb-ort .crumb .link{text-decoration:none;color:var(--muted)}}
+.fb-rund{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-color:transparent;background:transparent}
+.fb-rund svg{width:20px;height:20px}
+@media (max-width:960px){.fb-rund{display:none}}
+header.top .fb-glocke{padding:9px 10px}header.top .fb-glocke b{top:-3px;right:-5px;border:2px solid var(--bg)}
+@media (min-width:1100px){.cols.fb-zwei{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)!important}}
+.fb-blick h2{margin:0 0 10px}.fb-blick dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0;font-size:.9375rem}.fb-blick dt{font-weight:600;color:var(--muted)}.fb-blick dd{margin:0}
+[role="group"][aria-label="Ansicht"]{gap:2px;padding:4px;border-radius:12px;background:var(--surface-2)}
+[role="group"][aria-label="Ansicht"] button{border-color:transparent;background:transparent;box-shadow:none;color:var(--muted)}
+[role="group"][aria-label="Ansicht"] button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--schatten)}
+/* Inventar wie bei Fabi */
+.iv-kopf{margin-bottom:16px}
+.fb-flach{background:none;border:0;box-shadow:none;padding:0}
+.fb-flach>form,.fb-flach>details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.fb-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.fb-filter label{display:flex;flex-direction:row;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);padding:3px 14px}
+.fb-filter label:focus-within{outline:3px solid var(--hi);outline-offset:2px}
+.fb-filter label svg,.fb-iu svg,.fb-ic svg{width:16px;height:16px;flex:none}
+.fb-filter input,.fb-filter select,.fb-filter input:focus-visible,.fb-filter select:focus-visible{border:0;outline:0;box-shadow:none;background:transparent;color:var(--fg);padding:6px 2px;font-weight:600;min-width:0}
+.fb-filter select option{background:var(--surface);color:var(--fg)}
+.fb-filter button{margin-left:auto;display:inline-flex;align-items:center;gap:7px}.fb-filter button svg{width:17px;height:17px}
+.inv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:0}
+.inv-item,.inv-item:last-child{display:flex;flex-direction:column;gap:9px;align-items:stretch;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px}
+.inv-item[hidden]{display:none}
+.inv-item.rot{border-color:color-mix(in srgb,var(--crit) 55%,var(--line))}.inv-item.gelb{border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.fb-ik{display:flex;align-items:flex-start;gap:10px}.fb-ik .iv-link{flex:1;min-width:0;text-align:left;text-decoration:none;border:0}.fb-ik .iv-link strong{font:700 1.0625rem/1.3 var(--titel);text-decoration:none;border:0}
+.fb-io p{margin:0;font-size:.875rem}.fb-io .fb-in{font-size:.8125rem}
+.fb-ic{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fb-iu{gap:6px;margin-top:auto}.fb-iu .fb-leer{border-color:transparent;background:transparent;display:inline-flex;align-items:center;gap:6px}
+@media (max-width:600px){.inv-list{grid-template-columns:1fr}}
+
+@media (max-width:600px){.inv-list{grid-template-columns:1fr}.fb-filter{gap:8px}.fb-filter label{flex:1 1 40%;min-width:0;padding:2px 12px}.fb-filter label:first-child{flex-basis:100%}.fb-filter input,.fb-filter select{width:100%}.fb-filter button{width:100%;justify-content:center}}
+
+/* Druck: alles wie in der App, ohne Menü und Farbflächen */
+@media print{body.fb-an{padding-left:0}.fb-an .fb-leiste,.fb-zahlen,.fb-streifen,.fb-tafel{display:none}.panel,.fb-ev,.fb-held{box-shadow:none;background:none}.fb-held{border:0;padding:0}}

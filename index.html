@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de" data-farbe="b" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Büro-App Kulturzentrum</title><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#bf3a1f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23e63323'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/schriften.css">
+<link rel="stylesheet" href="css/grundlagen.css">
+<link rel="stylesheet" href="css/ansichten.css">
+<link rel="stylesheet" href="css/handy-und-tablet.css">
+<link rel="stylesheet" href="css/cockpit.css">
+<link rel="stylesheet" href="css/inventar-verleih.css">
+<link rel="stylesheet" href="css/fabi.css">
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<aside class="demo" aria-label="Hinweis zum Entwurf"><span class="demo-text"><span class="lang">Klick-Entwurf mit erfundenen Daten · nichts wird gespeichert · Neu laden setzt alles zurück</span><span class="kurz">Klick-Entwurf · erfundene Daten</span></span></aside>
+<div id="app"></div>
+<dialog id="frag" class="frag" aria-label="Rückfrage" aria-describedby="frag-t"><p id="frag-t"></p><label id="frag-g" hidden>Begründung<textarea id="frag-gt" rows="2" maxlength="300" aria-describedby="frag-gf"></textarea><span id="frag-gf" class="muted" role="status"></span></label><div class="row"><button type="button" class="primary" data-act="fragja">Ja</button><button type="button" data-act="fragnein">Abbrechen</button></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" popover="manual" hidden></div>
+
+<script src="js/lib/jsqr.js"></script>
+<script src="js/lib/qrcode-generator.js"></script>
+<script src="js/kern/grundlagen.js"></script>
+<script src="js/kern/module.js"></script>
+<script src="js/kern/zeit.js"></script>
+<script src="js/kern/arbeitszeit.js"></script>
+<script src="js/kern/pfad.js"></script>
+<script src="js/kern/render.js"></script>
+<script src="js/kern/eingaben.js"></script>
+<script src="js/kern/fassungen.js"></script>
+<script src="js/views/kopf-und-start.js"></script>
+<script src="js/views/ueberblick.js"></script>
+<script src="js/views/bereich.js"></script>
+<script src="js/views/aufgabe.js"></script>
+<script src="js/views/aufgabe-extras.js"></script>
+<script src="js/views/vorgang.js"></script>
+<script src="js/views/vorgang-neu.js"></script>
+<script src="js/views/vorgang-bausteine.js"></script>
+<script src="js/views/personalbedarf.js"></script>
+<script src="js/views/leiste.js"></script>
+<script src="js/views/nachrichten.js"></script>
+<script src="js/views/kalender.js"></script>
+<script src="js/views/zeiten.js"></script>
+<script src="js/views/einsaetze.js"></script>
+<script src="js/views/runde.js"></script>
+<script src="js/views/projekt.js"></script>
+<script src="js/views/hilfe.js"></script>
+<script src="js/views/suche.js"></script>
+<script src="js/views/externe.js"></script>
+<script src="js/views/ehrenamt.js"></script>
+<script src="js/views/nachweise.js"></script>
+<script src="js/views/webseite.js"></script>
+<script src="js/views/presse.js"></script>
+<script src="js/views/einkauf.js"></script>
+<script src="js/views/inventar.js"></script>
+<script src="js/views/finanzen.js"></script>
+<script src="js/views/rechnung.js"></script>
+<script src="js/views/steuerexport.js"></script>
+<script src="js/views/beitrag.js"></script>
+<script src="js/views/satzung.js"></script>
+<script src="js/views/protokoll.js"></script>
+<script src="js/views/kasse.js"></script>
+<script src="js/views/kasse-band.js"></script>
+<script src="js/views/barkasse.js"></script>
+<script src="js/views/barkasse-offen.js"></script>
+<script src="js/views/foerderprojekte.js"></script>
+<script src="js/views/gema.js"></script>
+<script src="js/views/journal.js"></script>
+<script src="js/views/abendzettel.js"></script>
+<script src="js/views/deal.js"></script>
+<script src="js/views/vertrag.js"></script>
+<script src="js/views/bericht.js"></script>
+<script src="js/views/daueraufgaben.js"></script>
+<script src="js/views/foodtruck.js"></script>
+<script src="js/views/bar.js"></script>
+<script src="js/views/cockpit.js"></script>
+<script src="js/data/anschluss.js"></script>
+<script src="js/data/beispiel/personen.js"></script>
+<script src="js/data/beispiel/nachrichten.js"></script>
+<script src="js/data/beispiel/aufgaben.js"></script>
+<script src="js/data/beispiel/inventar.js"></script>
+<script src="js/data/beispiel/einkauf-belege.js"></script>
+<script src="js/data/beispiel/gastro.js"></script>
+<script src="js/data/beispiel/finanzen.js"></script>
+<script src="js/data/beispiel/rechnungen.js"></script>
+<script src="js/data/beispiel/externe.js"></script>
+<script src="js/data/beispiel/ablauf-vorlagen.js"></script>
+<script src="js/data/beispiel/mitglieder.js"></script>
+<script src="js/data/beispiel/protokolle.js"></script>
+<script src="js/data/beispiel/arbeitszeiten.js"></script>
+<script src="js/data/beispiel/termine.js"></script>
+<script src="js/data/beispiel/foerderprojekte.js"></script>
+<script src="js/data/beispiel/presse.js"></script>
+<script src="js/data/beispiel/cockpit.js"></script>
+<script src="js/data/beispiel/deals.js"></script>
+<script src="js/data/beispiel/musterabend.js"></script>
+<script src="js/data/beispiel/verleih.js"></script>
+<script src="js/ereignisse.js"></script>
+<script src="js/aktionen/rechte.js"></script>
+<script src="js/aktionen/klick.js"></script>
+<script src="js/aktionen/aendern.js"></script>
+<script src="js/aktionen/eingabe.js"></script>
+<script src="js/aktionen/absenden.js"></script>
+<script src="js/start.js"></script>
+<script src="js/views/inventar-verleih.js"></script>
+<script src="js/fabi.js"></script>
+
+</body>
+</html>
