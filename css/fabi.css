@@ -232,3 +232,4 @@ header.top .fb-glocke{padding:9px 10px}header.top .fb-glocke b{top:-3px;right:-5
 
 /* Druck: alles wie in der App, ohne Menü und Farbflächen */
 @media print{body.fb-an{padding-left:0}.fb-an .fb-leiste,.fb-zahlen,.fb-streifen,.fb-tafel{display:none}.panel,.fb-ev,.fb-held{box-shadow:none;background:none}.fb-held{border:0;padding:0}}
+@media (max-width:700px){.es-n button[aria-current="page"]{background:var(--surface);color:var(--fg);font-weight:400}.es-n button[aria-current="page"] small:not(.w){font-weight:400}}

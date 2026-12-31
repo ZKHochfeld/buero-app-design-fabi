@@ -16,13 +16,13 @@ function fbMenue(){
  const ber=(tab,sym,t,z,an)=>kn('data-act="bereich" data-b="fi" data-t="'+tab+'"',sym,t,z,an);
  const fpAn=fi&&fpDarf()&&!MODULE.some(m=>m.id==='fm'&&!m.an),frist=fpAn?fpListe().filter(k=>!FP[k].ab&&FP[k].vnw&&FP[k].vnw<=dPlus(HEUTE,14)).length:0;
  const gr=(t,x)=>x.join('')?'<div class="fb-gr">'+t+'</div>'+x.join(''):'';
- const selten=['externe','satzung','kiprot','rueck'],auf=fbMehrAuf||selten.includes(S.view);
+ const selten=['externe','satzung','kiprot','rueck','einstellungen'],auf=fbMehrAuf||selten.includes(S.view);
  return '<div class="fb-marke"><i aria-hidden="true">ZK</i><span>Büro-App<small>Kulturzentrum</small></span></div><div class="fb-mitte">'+
   gr('Arbeit',[nav('start','check','Aufgaben',fbZahl(A.filter(a=>open(a)&&a.p===S.me).length)),nav('kalender','kalender','Kalender'),nav('einkauf','wagen','Einkauf',fbZahl(EK.length),['einkauf','ekdruck'].includes(S.view)),nav('cockpit','puls','Arbeitslage')])+
   gr('Geld',(fi?[ber('cockpit','euro','Finanzen',fbZahl(BEL.filter(belOffen).length),beiFi&&!fp)]:[]).concat(fpAn?[ber('fp','ziel','Förderprojekte',fbZahl(frist,true),fp)]:[],wz()?[kn('data-act="kassenbuch"','buch','Kassenbuch','',kb)]:[]))+
   gr('Organisation',[nav('bereiche','raster','Alle Bereiche','',S.view==='bereiche'||(S.view==='bereich'&&!beiFi)),nav('inventar','kiste','Inventar'),nav('foodtruck','truck','Foodtruck','',['foodtruck','gerichte'].includes(S.view)),nav('runde','gruppe','Büro-Runde'),nav('protokolle','blatt','Protokolle','',['protokolle','protokoll','protdruck'].includes(S.view))])+
   '<button type="button" class="fb-mehr" aria-expanded="'+auf+'">'+fbSym('mehr')+'<span>Mehr</span><b aria-hidden="true">'+(auf?'▴':'▾')+'</b></button>'+
-  (auf?'<div class="fb-unter">'+nav('externe','','Externe, Ehrenamtliche')+nav('satzung','','Satzung und Beiträge')+nav('kiprot','','KI-Protokoll')+nav('rueck','','Rückgängig')+'</div>':'')+'</div><div class="fb-fuss"></div>'}
+  (auf?'<div class="fb-unter">'+nav('externe','','Externe, Ehrenamtliche')+nav('satzung','','Satzung und Beiträge')+nav('kiprot','','KI-Protokoll')+nav('rueck','','Rückgängig')+(isAdm(S.me)?nav('einstellungen','','Einstellungen'):'')+'</div>':'')+'</div><div class="fb-fuss"></div>'}
 // Name unten: das vorhandene Namensmenü der Kopfleiste zieht nach unten um, damit es nur einmal da ist
 function fbFuss(m){const b=document.querySelector('header.top .ich');if(!b)return;const f=document.activeElement===b,ro=M.filter(x=>x.p===S.me&&x.status==='aktiv').map(x=>(bb(x.b)||{}).name).filter(Boolean),n=pn(S.me);
  b.innerHTML='<i class="fb-ava" aria-hidden="true">'+esc(n[0])+'</i><span><strong>'+esc(n)+'</strong><small>'+esc((ro[0]||'Team')+(ro.length>1?' und '+(ro.length-1)+' mehr':''))+'</small></span><b aria-hidden="true">▴</b>';
@@ -89,7 +89,7 @@ function fbAnmeldung(){const l=document.querySelector('.login');if(!l)return;con
 function fbBefehle(){const te=zg()==='team',kal=d=>()=>{go('kalender');if(d.act!=='form'||S.form!==d.f)fbKlick(d)},L=te?[{t:'Neue Aufgabe für mich',s:'plus',a:'Anlegen',f:fbNeueAufgabe},{t:'Neue Veranstaltung',s:'kalender',a:'Anlegen',f:kal({act:'neu'})},{t:'Raum belegen',s:'ort',a:'Anlegen',f:kal({act:'form',f:'raum'})},{t:'Urlaub eintragen',s:'sonne',a:'Anlegen',f:kal({act:'form',f:'urlaub'})}]:[];
  const m=document.createElement('div');m.innerHTML=zg()==='team'?fbMenue():'';m.querySelectorAll('button[data-act]').forEach(b=>L.push({t:b.querySelector('span').textContent,h:(b.querySelector('svg')||{}).outerHTML||fbSym('blatt'),a:'Seite',f:()=>fbKlick({...b.dataset})}));
  if(zg()==='team')B.filter(b=>canSee(b.id)&&!modAus(b.id)&&!L.some(x=>x.t===b.name)).forEach(b=>L.push({t:b.name,s:(FB_B[b.id]||[])[1],a:'Bereich',f:()=>fbKlick({act:'bereich',b:b.id})}));
- L.push({t:'So geht’s',s:'hilfe',a:'Hilfe',f:()=>go('hilfe')});return L}
+ if(isAdm(S.me))L.push({t:'Einstellungen',s:'raster',a:'Verein, Zugänge, Regeln',f:()=>go('einstellungen')});L.push({t:'So geht’s',s:'hilfe',a:'Hilfe',f:()=>go('hilfe')});return L}
 function fbNeueAufgabe(){if(S.view!=='start')go('start');if(S.form!=='ichNeu')fbKlick({act:'form',f:'ichNeu'});const f=document.querySelector('#inhalt form[data-form="aufgabe"] input:not([type="hidden"])');if(f){f.scrollIntoView({block:'center'});f.focus()}}
 function fbSchnell(){if(!S.me||document.querySelector('dialog[open]'))return;const vor=document.activeElement,d=document.createElement('dialog');d.className='fb-such';d.setAttribute('aria-label','Schnellsuche');
  d.innerHTML='<label>'+fbSym('suche')+'<input type="text" role="combobox" aria-expanded="true" aria-controls="fb-erg" aria-label="Suchen oder Befehl eingeben" placeholder="Suchen oder Befehl eingeben …" autocomplete="off"><kbd>Esc</kbd></label><ul id="fb-erg" role="listbox" aria-label="Treffer"></ul><p><kbd>↑</kbd> <kbd>↓</kbd> auswählen · <kbd>Enter</kbd> öffnen · <kbd>Esc</kbd> schließen</p>';
