@@ -19,7 +19,8 @@ h1{font-size:clamp(1.6rem,3vw,2.125rem);letter-spacing:-.03em}
 h2{font-size:1.25rem;letter-spacing:-.02em}
 h3{font-size:1.0625rem;font-weight:700}
 .wrap{max-width:1180px;padding-block:24px 64px}
-header.top{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
+/* Kein backdrop-filter: Er hält feste Fenster (Nachrichten am Handy) in der Kopfleiste fest, sie öffnen dann außerhalb des Bildschirms */
+header.top{background:var(--bg)}
 header.top .in{max-width:1180px}
 .demo{background:var(--surface-2);color:var(--muted);border-bottom:1px solid var(--line);font-weight:400;padding:4px 12px}
 
@@ -121,6 +122,7 @@ th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10
 /* Kopfleiste */
 @media (min-width:961px){
  .fb-an header.top .in{min-height:64px}
+ header.top .anker>.pop-h{left:auto;right:0}
  .fb-an header.top .such[data-act="suche"]{background:var(--surface);border-color:var(--line);border-radius:999px;color:var(--muted);padding:8px 10px 8px 14px;min-width:210px}
  .fb-an header.top .such kbd{margin-left:auto}
  .fb-glocke svg{width:20px;height:20px;display:block}
