@@ -17,7 +17,7 @@ function fbMenue(){
  const fpAn=fi&&fpDarf()&&!MODULE.some(m=>m.id==='fm'&&!m.an),frist=fpAn?fpListe().filter(k=>!FP[k].ab&&FP[k].vnw&&FP[k].vnw<=dPlus(HEUTE,14)).length:0;
  const gr=(t,x)=>x.join('')?'<div class="fb-gr">'+t+'</div>'+x.join(''):'';
  const selten=['externe','satzung','kiprot','rueck','einstellungen'],auf=fbMehrAuf||selten.includes(S.view);
- return '<div class="fb-marke"><i aria-hidden="true">ZK</i><span>Büro-App<small>Kulturzentrum</small></span></div><div class="fb-mitte">'+
+ return '<div class="fb-marke"><img src="'+esc(VEREIN.logo)+'" alt=""><span>'+esc(VEREIN.app)+'<small>Kulturzentrum</small></span></div><div class="fb-mitte">'+
   gr('Arbeit',[nav('start','check','Aufgaben',fbZahl(A.filter(a=>open(a)&&a.p===S.me).length)),nav('kalender','kalender','Kalender'),nav('einkauf','wagen','Einkauf',fbZahl(EK.length),['einkauf','ekdruck'].includes(S.view)),nav('cockpit','puls','Arbeitslage')])+
   gr('Geld',(fi?[ber('cockpit','euro','Finanzen',fbZahl(BEL.filter(belOffen).length),beiFi&&!fp)]:[]).concat(fpAn?[ber('fp','ziel','Förderprojekte',fbZahl(frist,true),fp)]:[],wz()?[kn('data-act="kassenbuch"','buch','Kassenbuch','',kb)]:[]))+
   gr('Organisation',[nav('bereiche','raster','Alle Bereiche','',S.view==='bereiche'||(S.view==='bereich'&&!beiFi)),nav('inventar','kiste','Inventar'),nav('foodtruck','truck','Foodtruck','',['foodtruck','gerichte'].includes(S.view)),nav('runde','gruppe','Büro-Runde'),nav('protokolle','blatt','Protokolle','',['protokolle','protokoll','protdruck'].includes(S.view))])+
@@ -82,7 +82,7 @@ function fbFarben(){const N=Object.fromEntries(B.map(b=>[b.name,b.id]));
 // Anmeldung: links die Tafel, rechts die Personen
 const FB_ICH=['#bf3a1f','#a86f0f','#3f7a55','#3b6b98','#6b4f9e','#8a5a3c','#2f7f7a','#a3405c'];
 function fbAnmeldung(){const l=document.querySelector('.login');if(!l)return;const w=l.parentElement,g=document.createElement('div');g.className='fb-anm';w.before(g);
- g.innerHTML='<div class="fb-tafel"><div class="fb-marke"><i aria-hidden="true">ZK</i><span>Büro-App<small>Kulturzentrum</small></span></div><div><strong>Alles für den Abend.<br>An einem Ort.</strong><p>Veranstaltungen planen, Aufgaben verteilen, Belege prüfen und das Team im Blick behalten, ohne Zettelwirtschaft und ohne doppelte Listen.</p></div></div>';
+ g.innerHTML='<div class="fb-tafel"><div class="fb-marke"><img src="'+esc(VEREIN.logo)+'" alt=""><span>'+esc(VEREIN.app)+'<small>Kulturzentrum</small></span></div><div><strong>Alles für den Abend.<br>An einem Ort.</strong><p>Veranstaltungen planen, Aufgaben verteilen, Belege prüfen und das Team im Blick behalten, ohne Zettelwirtschaft und ohne doppelte Listen.</p></div></div>';
  g.append(w);l.querySelector('h1').textContent='Wer bist du?';
  l.querySelectorAll('.people button').forEach((b,i)=>{const s=document.createElement('span');s.append(...b.childNodes);b.innerHTML='<i class="fb-ava" aria-hidden="true" style="font-style:normal;--b:'+FB_ICH[i%8]+'">'+esc(pn(b.dataset.p)[0])+'</i>';b.append(s)})}
 // Schnellsuche (Strg + K): Seiten öffnen, etwas anlegen oder in allem suchen
