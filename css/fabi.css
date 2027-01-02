@@ -101,16 +101,19 @@ th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10
 .fb-marke img{width:40px;height:40px;border-radius:12px;object-fit:cover;flex:none}.fb-marke span{min-width:0;overflow-wrap:anywhere}
 .fb-marke small{display:block;font:400 .8125rem var(--font);color:var(--muted)}
 .fb-mitte{flex:1;min-height:0;overflow:hidden auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
-.fb-gr{flex:none;margin:12px 10px 4px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fb-gr{flex:none;margin:14px 10px 4px;font-size:.8125rem;color:var(--muted)}
 .fb-leiste button{display:flex;flex:none;align-items:center;gap:11px;width:100%;min-height:38px;padding:4px 10px;border:1px solid transparent;background:transparent;text-align:left;font-size:.9688rem;font-weight:600;border-radius:10px}
 .fb-leiste button>span:not(.fb-z){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb-leiste button b{font-weight:400;color:var(--muted)}
 .fb-leiste svg{width:19px;height:19px;flex:none;color:var(--muted)}
-.fb-leiste button[aria-current="page"]{background:var(--brand-bg);border-color:color-mix(in srgb,var(--brand) 25%,transparent);color:var(--tab-fg)}
+.fb-leiste button[aria-current="page"]{background:var(--brand-bg);color:var(--tab-fg)}
 .fb-leiste button[aria-current="page"] svg{color:var(--tab-fg)}
 .fb-unter{flex:none;padding-left:30px}
 .fb-z{min-width:24px;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:.75rem;font-weight:700;text-align:center}
 .fb-z.crit{background:var(--crit-bg);color:var(--crit)}
+/* Leiste links ruhiger (Özkan 02.01.2027): nur der aktive Eintrag fett, Symbole blasser, Zahlen ohne Kästchen außer bei Dringendem */
+.fb-mitte button:not([aria-current="page"]){font-weight:400}.fb-mitte button:not([aria-current="page"]) svg{opacity:.65}
+.fb-mitte .fb-z:not(.crit){background:none;font-size:.875rem;font-weight:400}
 .fb-fuss{flex:none;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
 .fb-fuss .anker{display:block;position:relative}
 .fb-ava{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--b,var(--brand));color:#fff;font:700 .875rem var(--titel);flex:none;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2)}
