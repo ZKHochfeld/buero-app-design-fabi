@@ -12,7 +12,7 @@ Die Büro-App des Kulturzentrums mit allen Funktionen, im Aussehen von Fabis Ent
 ## Was von Fabi kommt
 
 - Farben, Karten, runde Marken, Reiter mit Strich, helle und dunkle Ansicht
-- Menü links mit Symbolen und Zahlen, untere Leiste am Handy mit Symbolen
+- Menü links mit Symbolen und Zahlen, am PC mit „Menü ausblenden“ auf die Symbole verkleinerbar, untere Leiste am Handy mit Symbolen
 - Begrüßung, Hinweiszeilen und Zahlenkacheln auf der Startseite
 - Kopf der Veranstaltung mit Datumsblatt und „Auf einen Blick“
 - Inventar als Karten mit Suche und Filtern

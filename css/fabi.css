@@ -115,21 +115,37 @@ th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10
 .fb-mitte button:not([aria-current="page"]){font-weight:400}.fb-mitte button:not([aria-current="page"]) svg{opacity:.65}
 .fb-mitte .fb-z:not(.crit){background:none;font-size:.875rem;font-weight:400}
 .fb-fuss{flex:none;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
-.fb-fuss .anker{display:block;position:relative}
+.fb-fuss .fb-um{font-weight:400;color:var(--muted)}
 .fb-ava{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--b,var(--brand));color:#fff;font:700 .875rem var(--titel);flex:none;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2)}
-.fb-fuss .ich{line-height:1.2}.fb-fuss .ich strong{display:block}.fb-fuss .ich small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:.8125rem;font-weight:400;color:var(--muted)}
-.fb-fuss .pop{top:auto;bottom:calc(100% + 6px);left:0;right:0;width:auto}
-.fb-fuss .pop button{justify-content:center;border-color:var(--line)}
 @media (max-height:800px){.fb-leiste button{min-height:32px;padding-block:2px}.fb-gr{margin-top:7px}}
+
+/* Menü schmal (Özkan 02.01.2027): nur Symbole, Name beim Zeigen oder mit der Tab-Taste. Der Inhalt bekommt den frei gewordenen Platz */
+@media (min-width:961px){
+ body.fb-schmal{padding-left:68px}
+ .fb-schmal .wrap,.fb-schmal header.top .in{max-width:1368px}
+ .fb-schmal .fb-leiste{width:68px;padding-inline:10px}
+ .fb-schmal .fb-leiste .fb-marke{padding-inline:4px}
+ .fb-schmal .fb-leiste .fb-marke span,.fb-schmal .fb-leiste button>b,.fb-schmal .fb-unter,.fb-schmal .fb-gr:first-child,.fb-schmal .fb-z:not(.crit){display:none}
+ .fb-schmal .fb-gr{height:1px;margin:9px 8px;font-size:0;background:var(--line)}
+ .fb-schmal .fb-leiste button{justify-content:center;padding-inline:0;position:relative}
+ .fb-schmal .fb-leiste svg{width:22px;height:22px}
+ .fb-schmal .fb-z.crit{position:absolute;top:0;right:2px;min-width:18px;padding:0 5px;font-size:.6875rem;line-height:18px;box-shadow:0 0 0 2px var(--surface)}
+ .fb-schmal .fb-leiste button>span:not(.fb-z){position:fixed;left:64px;padding:6px 11px;border-radius:8px;background:var(--fg);color:var(--surface);font-size:.875rem;font-weight:600;opacity:0;pointer-events:none}
+ .fb-schmal .fb-leiste button:hover>span:not(.fb-z),.fb-schmal .fb-leiste button:focus-visible>span:not(.fb-z){opacity:1}
+ .fb-schmal .fb-mehr:has(+.fb-unter [aria-current="page"]){background:var(--brand-bg)}
+}
 
 /* Kopfleiste */
 @media (min-width:961px){
  .fb-an header.top .in{min-height:64px}
- header.top .anker>.pop-h{left:auto;right:0}
+ header.top .anker>.pop-h,header.top .anker>.pop-ich{left:auto;right:0}
+ .fb-an header.top .ich{display:inline-flex;align-items:center;gap:8px}.fb-an header.top .ich .fb-ava{width:30px;height:30px}
  .fb-an header.top .such[data-act="suche"]{background:var(--surface);border-color:var(--line);border-radius:999px;color:var(--muted);padding:8px 10px 8px 14px;min-width:210px}
  .fb-an header.top .such kbd{margin-left:auto}
  .fb-glocke svg{width:20px;height:20px;display:block}
 }
+/* Kleine Fenster: Suche kürzer, damit mit dem Namen alles in einer Zeile bleibt */
+@media (min-width:961px) and (max-width:1240px){.fb-an header.top .such[data-act="suche"]{min-width:0;padding-right:14px}.fb-an header.top .such kbd{display:none}.fb-an header.top .in{flex-wrap:nowrap;gap:4px}.fb-an header.top .in>*{flex:none}.fb-an header.top .in>.fb-ort{flex:0 1 auto;max-width:none}}
 kbd{font:600 .75rem var(--font);padding:2px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line-2);border-bottom-width:2px;color:var(--muted)}
 .tabbar svg{display:block;width:21px;height:21px;margin:0 auto 1px}
 .tabbar button,.tabbar button[aria-current="page"]{background:none;box-shadow:none;font-weight:600}
@@ -234,5 +250,5 @@ header.top .fb-glocke{padding:9px 10px}header.top .fb-glocke b{top:-3px;right:-5
 @media (max-width:600px){.inv-list{grid-template-columns:1fr}.fb-filter{gap:8px}.fb-filter label{flex:1 1 40%;min-width:0;padding:2px 12px}.fb-filter label:first-child{flex-basis:100%}.fb-filter input,.fb-filter select{width:100%}.fb-filter button{width:100%;justify-content:center}}
 
 /* Druck: alles wie in der App, ohne Menü und Farbflächen */
-@media print{body.fb-an{padding-left:0}.fb-an .fb-leiste,.fb-zahlen,.fb-streifen,.fb-tafel{display:none}.panel,.fb-ev,.fb-held{box-shadow:none;background:none}.fb-held{border:0;padding:0}}
+@media print{body.fb-an,body.fb-schmal{padding-left:0}.fb-an .fb-leiste,.fb-zahlen,.fb-streifen,.fb-tafel{display:none}.panel,.fb-ev,.fb-held{box-shadow:none;background:none}.fb-held{border:0;padding:0}}
 @media (max-width:700px){.es-n button[aria-current="page"]{background:var(--surface);color:var(--fg);font-weight:400}.es-n button[aria-current="page"] small:not(.w){font-weight:400}}
