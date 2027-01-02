@@ -16,13 +16,13 @@ function fbMenue(){
  const ber=(tab,sym,t,z,an)=>kn('data-act="bereich" data-b="fi" data-t="'+tab+'"',sym,t,z,an);
  const fpAn=fi&&fpDarf()&&!MODULE.some(m=>m.id==='fm'&&!m.an),frist=fpAn?fpListe().filter(k=>!FP[k].ab&&FP[k].vnw&&FP[k].vnw<=dPlus(HEUTE,14)).length:0;
  const gr=(t,x)=>x.join('')?'<div class="fb-gr">'+t+'</div>'+x.join(''):'';
- const selten=['externe','satzung','kiprot','rueck','einstellungen'],auf=fbMehrAuf||selten.includes(S.view);
+ const selten=['externe','satzung','kiprot','rueck','einstellungen','probleme'],auf=fbMehrAuf||selten.includes(S.view);
  return '<div class="fb-marke"><img src="'+esc(VEREIN.logo)+'" alt=""><span>'+esc(VEREIN.app)+'<small>Kulturzentrum</small></span></div><div class="fb-mitte">'+
   gr('Arbeit',[nav('start','check','Aufgaben',fbZahl(A.filter(a=>open(a)&&a.p===S.me).length)),nav('kalender','kalender','Kalender'),nav('einkauf','wagen','Einkauf',fbZahl(EK.length),['einkauf','ekdruck'].includes(S.view)),nav('cockpit','puls','Arbeitslage')])+
   gr('Geld',(fi?[ber('cockpit','euro','Finanzen',fbZahl(BEL.filter(belOffen).length),beiFi&&!fp)]:[]).concat(fpAn?[ber('fp','ziel','Förderprojekte',fbZahl(frist,true),fp)]:[],wz()?[kn('data-act="kassenbuch"','buch','Kassenbuch','',kb)]:[]))+
   gr('Organisation',[nav('bereiche','raster','Alle Bereiche','',S.view==='bereiche'||(S.view==='bereich'&&!beiFi)),nav('inventar','kiste','Inventar'),nav('foodtruck','truck','Foodtruck','',['foodtruck','gerichte'].includes(S.view)),nav('runde','gruppe','Büro-Runde'),nav('protokolle','blatt','Protokolle','',['protokolle','protokoll','protdruck'].includes(S.view))])+
   '<button type="button" class="fb-mehr" aria-expanded="'+auf+'">'+fbSym('mehr')+'<span>Mehr</span><b aria-hidden="true">'+(auf?'▴':'▾')+'</b></button>'+
-  (auf?'<div class="fb-unter">'+nav('externe','','Externe, Ehrenamtliche')+nav('satzung','','Satzung und Beiträge')+nav('kiprot','','KI-Protokoll')+nav('rueck','','Rückgängig')+(isAdm(S.me)?nav('einstellungen','','Einstellungen'):'')+'</div>':'')+'</div><div class="fb-fuss"></div>'}
+  (auf?'<div class="fb-unter">'+nav('externe','','Externe, Ehrenamtliche')+nav('satzung','','Satzung und Beiträge')+nav('kiprot','','KI-Protokoll')+nav('rueck','','Rückgängig')+(isAdm(S.me)?nav('einstellungen','','Einstellungen')+nav('probleme','','Gemeldete Probleme'):'')+'</div>':'')+'</div><div class="fb-fuss"></div>'}
 // Unten im Menü: schmal oder breit (Özkan 02.01.2027). Nach dem Laden und nach dem Abmelden immer breit
 let fbSchmal=false;
 function fbUmschalter(m){const t=fbSchmal?'Menü einblenden':'Menü ausblenden';
